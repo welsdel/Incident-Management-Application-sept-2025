@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Incidents</title>
+    <style>
+        table { border-collapse: collapse; }
+        th, td { border: 1px solid #999; padding: 6px 10px; }
+        .success { color: green; }
+        .error { color: darkred; }
+        .active-page { font-weight: bold; }
+    </style>
+</head>
+<body>
+<h1>Incidents</h1>
+
+<p>
+    <a th:href="@{/}">Accueil</a> |
+    <a th:href="@{/Incidents}">Incidents</a>
+</p>
+
+<p th:if="${success}" th:text="${success}" class="success"></p>
+<p th:if="${error}" th:text="${error}" class="error"></p>
+
+<p>
+    <a th:href="@{/Incidents/Create(page=${currentPage})}">+ Créer incident</a>
+</p>
+
+<table>
+    <tr>
+        <th>Id</th>
+        <th>Titre</th>
+        <th>Gravité</th>
+        <th>Statut</th>
+        <th>Date</th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="inc : ${incidents}">
+        <td th:text="${inc.incidentId}">1</td>
+        <td th:text="${inc.titre}">Titre</td>
+        <td>
+            <span th:switch="${inc.gravite}">
+                <span th:case="1">Mineur</span>
+                <span th:case="2">Majeur</span>
+                <span th:case="3">Critique</span>
+                <span th:case="*">?</span>
+            </span>
+        </td>
+        <td>
+            <span th:switch="${inc.statut}">
+                <span th:case="1">Ouvert</span>
+                <span th:case="2">En cours</span>
+                <span th:case="3">Résolu</span>
+                <span th:case="*">?</span>
+            </span>
+        </td>
+        <td th:text="${inc.dateCreation}">2025-09-18 02:34:29Z</td>
+        <td>
+            <a th:href="@{/Incidents/Details/{id}(id=${inc.incidentId}, page=${currentPage})}">Détails</a> |
+            <a th:href="@{/Incidents/Edit/{id}(id=${inc.incidentId}, page=${currentPage})}">Modifier</a> |
+            <a th:href="@{/Incidents/Delete/{id}(id=${inc.incidentId}, page=${currentPage})}">Supprimer</a>
+        </td>
+    </tr>
+</table>
+
+<div style="margin-top: 10px;">
+    <a th:if="${currentPage > 1}"
+       th:href="@{/Incidents(page=${currentPage - 1})}">&laquo; Précédent</a>
+
+
+
+    <a th:if="${currentPage < totalPages}"
+       th:href="@{/Incidents(page=${currentPage + 1})}">Suivant &raquo;</a>
+</div>
+
+<p>© 2025 — TP Incidents</p>
+</body>
+</html>

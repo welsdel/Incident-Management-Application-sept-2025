@@ -1,0 +1,28 @@
+server:
+  port: 8080   # Port de l’application
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/IncidentsDb?useSSL=false&serverTimezone=UTC
+    username: root
+    password: ""   # Mot de passe MySQL
+
+  jpa:
+    show-sql: true   # Affiche les requêtes SQL
+    hibernate:
+      ddl-auto: none   # Ne pas générer ou modifier la BD
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+        # Empêche l'ajout de snake_case automatique
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  level:
+    root: INFO
+    com.example.projetjava: INFO  # Niveau de logs de ton application
+
+app:
+  pagination:
+    page-size: 5  # Nombre d'éléments par page

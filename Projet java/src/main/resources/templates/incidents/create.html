@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Créer incident</title>
+</head>
+<body>
+<h1>Créer incident</h1>
+
+<p>
+    <a th:href="@{/}">Accueil</a> |
+    <a th:href="@{/Incidents}">Incidents</a>
+</p>
+
+<form th:action="@{/Incidents/Create(page=${page})}"
+      th:object="${incident}" method="post">
+
+    <p>
+        <label for="titre">Titre</label><br/>
+        <input id="titre" type="text" th:field="*{titre}"/>
+        <span th:if="${#fields.hasErrors('titre')}"
+              th:errors="*{titre}" style="color:red;"></span>
+    </p>
+
+    <p>
+        <label for="description">Description</label><br/>
+        <textarea id="description" th:field="*{description}" rows="4" cols="40"></textarea>
+    </p>
+
+    <p>
+        <label for="gravite">Gravité</label><br/>
+        <select id="gravite" th:field="*{gravite}">
+            <option value="">-- Sélectionnez --</option>
+            <option th:each="entry : ${gravites}"
+                    th:value="${entry.key}"
+                    th:text="${entry.value}">Mineur</option>
+        </select>
+        <span th:if="${#fields.hasErrors('gravite')}"
+              th:errors="*{gravite}" style="color:red;"></span>
+    </p>
+
+    <p>
+        <label for="statut">Statut</label><br/>
+        <select id="statut" th:field="*{statut}">
+            <option value="">-- Sélectionnez --</option>
+            <option th:each="entry : ${statuts}"
+                    th:value="${entry.key}"
+                    th:text="${entry.value}">Ouvert</option>
+        </select>
+        <span th:if="${#fields.hasErrors('statut')}"
+              th:errors="*{statut}" style="color:red;"></span>
+    </p>
+
+    <p>
+        <button type="submit">Enregistrer</button>
+        <a th:href="@{/Incidents(page=${page})}">Annuler</a>
+    </p>
+</form>
+
+<p>© 2025 — TP Incidents</p>
+</body>
+</html>

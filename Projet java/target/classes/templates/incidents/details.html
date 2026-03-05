@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Détails incident</title>
+</head>
+<body>
+<h1>Détails</h1>
+
+<p>
+    <a th:href="@{/}">Accueil</a> |
+    <a th:href="@{/Incidents}">Incidents</a>
+</p>
+
+<p><strong>Id</strong><br/>
+    <span th:text="${incident.incidentId}">6</span>
+</p>
+
+<p><strong>Titre</strong><br/>
+    <span th:text="${incident.titre}">Panne imprimante</span>
+</p>
+
+<p><strong>Description</strong><br/>
+    <span th:text="${incident.description}">Imprimante réseau hors service</span>
+</p>
+
+<p><strong>Gravité</strong><br/>
+    <span th:switch="${incident.gravite}">
+        <span th:case="1">Mineur</span>
+        <span th:case="2">Majeur</span>
+        <span th:case="3">Critique</span>
+        <span th:case="*">?</span>
+    </span>
+</p>
+
+<p><strong>Statut</strong><br/>
+    <span th:switch="${incident.statut}">
+        <span th:case="1">Ouvert</span>
+        <span th:case="2">En cours</span>
+        <span th:case="3">Résolu</span>
+        <span th:case="*">?</span>
+    </span>
+</p>
+
+<p><strong>Date de création (UTC)</strong><br/>
+    <span th:text="${incident.dateCreation}">2025-09-18 02:34:29Z</span>
+</p>
+
+<p>
+    <a th:href="@{/Incidents(page=${page})}">Retour</a>
+</p>
+
+<p>© 2025 — TP Incidents</p>
+</body>
+</html>
